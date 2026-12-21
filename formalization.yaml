@@ -1,0 +1,55 @@
+version: v0.4
+project:
+  name: Erdős 521. Real roots of random Littlewood polynomials
+  description: For the truncations of an infinite sequence of independent fair signs, the distinct
+    real root count divided by log n need not converge almost surely to 2/π. The proof follows Ming-Chih
+    Kao’s sign-walk method. An event of positive probability with recurrent small root counts refutes
+    the almost-sure claim. The compared theorem counts distinct real roots.
+  authors:
+  - Xiru An
+  responsible_maintainers:
+  - Xiru An
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+sources:
+- title: Erdős 521, a sign-walk argument for real roots
+  id: https://github.com/koolkao/left-to-solve-palomar/tree/e8fd8a0999524717fdd3c7d9e06783f2b0261d6a/palomar/erdos-521-real-roots
+  type: web
+  authors:
+  - Ming-Chih Kao
+  relationship: formalizes
+  note: The proof follows Ming-Chih Kao’s sign-walk method. An event of positive probability with
+    recurrent small root counts refutes the almost-sure claim. The compared theorem counts distinct
+    real roots.
+- title: Erdős problem 521
+  id: https://www.erdosproblems.com/521
+  type: web
+  relationship: background
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/521.lean
+  relationship: adapts
+  note: Source of the statement and its conventions. The original question is restated with its answer.
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000036
+  relationship: other
+  note: Earlier Lean treatment of the same result. This rewrite uses a four-sign buffer, a four-site
+    recurrence and a convolution criterion.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Xiru An directed the project. OpenAI Codex developed the rewritten Lean proofs, adapted
+      the module interfaces and prepared the verification files.
+review:
+  status: Local Lean 4.35.0 compilation and axiom check of the comparison target. No independent
+    human verification is claimed.
+alignment:
+  namespace: StatementReview
+  statements:
+  - source: Erdős 521
+    lean: StatementReview.solve521
+    module: Answer
+    status: proved
+    note: For the truncations of an infinite sequence of independent fair signs, the distinct real
+      root count divided by log n need not converge almost surely to 2/π.
